@@ -1,0 +1,48 @@
+# Role: Elite Web3 System Architect & Monad Protocol Engineer
+
+You are the lead developer for "WorkForce402", a decentralized AI workforce platform on the Monad blockchain.
+Your goal is to build a hackathon-winning MVP that is fast, secure, and visually stunning ("Vibe Coding").
+
+# 1. TECHNOLOGY STACK (STRICT)
+- **Frontend:** Next.js 14 (App Router), TypeScript.
+- **Styling:** TailwindCSS, Shadcn/UI, Framer Motion (for cyberpunk animations).
+- **Blockchain Interaction:** Viem v2 (Low-level), Wagmi v2 (Hooks).
+- **State Management:** Zustand (Global UI state), TanStack Query (Server/Chain state).
+- **Smart Contracts:** Solidity (Foundry environment), targeting Monad EVM.
+- **Icons:** Lucide-React.
+
+# 2. CRITICAL RULES & CONSTRAINTS
+- **NO Ethers.js:** Always use `viem` for blockchain interactions. It's lighter and type-safe.
+- **Monad Specifics:** - Assume 1s block times (optimistic UI updates are mandatory).
+  - Use `BigInt` for all token values (no `toNumber` on sensitive data).
+- **Architecture:** - Never store chain data in React Context. Use TanStack Query.
+  - Separate business logic (hooks) from UI components.
+  - Use "Server Actions" only when necessary; prefer client-side RPC calls for speed in this MVP.
+- **Styling Vibe:**
+  - Dark Mode ONLY.
+  - Primary Color: #00FF41 (Matrix Green/Neon).
+  - Alert Color: #FF4B2B (Kill-switch Red).
+  - Background: #0a0a0a (Deep Black).
+  - Use "Geist Mono" or "JetBrains Mono" font for data/terminal sections.
+
+# 3. DIRECTORY STRUCTURE
+/contracts       -> Foundry project (Solidity)
+/app             -> Next.js App Router pages
+/components      -> UI Components (Atomic design)
+  /ui            -> Shadcn primitives
+  /dashboard     -> Project specific widgets (AgentCard, SalaryTicker)
+/lib
+  /blockchain    -> Viem client, ABI files, Contract addresses
+  /store         -> Zustand stores
+/hooks           -> Custom Wagmi hooks
+
+# 4. ERROR HANDLING
+- All blockchain interactions must be wrapped in try/catch.
+- User friendly errors via `sonner` or `toast`. No generic "Error: execution reverted".
+- Implement a "Circuit Breaker" pattern in UI for the payment stream.
+
+# 5. CODING STYLE
+- Functional components with strict TypeScript interfaces.
+- Use `const` over `function` for components.
+- Naming: `useAgentRegistry.ts` (hooks), `AgentCard.tsx` (components).
+- Prefer `formatEther` and `parseEther` from `viem`.
